@@ -224,3 +224,24 @@ Two cross-checks using published FY2024 statements (USD millions):
 - [Microsoft](https://www.microsoft.com/investor/reports/ar24/): (109,433 − 88,523) / (245,122 − 211,915) = **62.97%**.
 
 These are checks of company financial inputs and calculation only. Cohort tests use synthetic prices. There is no actual stock-return result, no production integration and no change to any trading behavior.
+
+### Private calendar adapter for the comparison
+
+`calendar_margin_study.py` joins frozen price-pattern candidates to the
+offline margin comparator. The data caller must supply a verified common
+exchange calendar and dated security identifiers. Each signal needs a
+contiguous warm-up; exact next-session entry and 5/20-session exits are
+used instead of the next available stock bar. Each horizon matures against
+the common calendar cutoff independently. Missing fills are not replaced
+or silently dropped. A verified delisting before entry or exit is tagged
+separately and no settlement is inferred from the last price. The
+adapter keeps individual event rows in memory; the comparator returns
+only cohorts and outcome counts. The existing public study is unchanged.
+
+[Walgreens' original FY2024 10-K](https://www.sec.gov/Archives/edgar/data/1618921/000161892124000084/wba-20240831.htm)
+checks the negative branch: (−14,076 − (−6,882)) / (147,658 − 139,081)
+= **−83.88%** GAAP incremental operating margin. The report includes a
+large goodwill impairment. This accounting fixture is not a stock
+signal, and the synthetic delisting cases are not trade returns.
+[SEC as-filed fundamentals bulk datasets](https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets)
+can supply historical fundamentals independently of the price feed.
