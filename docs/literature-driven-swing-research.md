@@ -211,3 +211,16 @@ Missing benchmarks or missing matches are not treated as zero alpha.
 Signal thresholds, event selection, the original results and the data
 permission checks are unchanged. The new fields are diagnostics only,
 not strategy-selection rules, significance tests or portfolio returns.
+
+## 2026-12-03: Gap Up incremental operating margin pilot
+
+A candidate overlay from [Gap Up episode 3](https://creators.spotify.com/pod/profile/sijotusksti2/episodes/Top-5-tunnusluvut-sijoittamiseen-e3tef7q), around 21:36. The ratio is year-over-year change in operating income divided by year-over-year change in revenue. It is not the firm's ordinary operating margin and is not constrained to 0–100%.
+
+The offline prototype uses comparable annual facts from one report already public strictly before the signal date. A missing, stale or subsequently filed report, a revenue decline, or less than 1% revenue growth remains unclassified. The 1% floor is a provisional research rule to avoid a tiny denominator, not fitted to returns. Keep these records visible. The prototype compares all baseline events, the coverage-matched baseline, and positive vs nonpositive margin cohorts within one frozen price pattern and holding horizon. Missing exits remain visible and are excluded from means, not counted as zero. For a real comparison, supply net event outcomes from the frozen baseline (same holding horizons and costs), including records with unknown exits. Do not mix across holding horizons or infer portfolio performance from event averages.
+
+Two cross-checks using published FY2024 statements (USD millions):
+
+- [Apple](https://www.apple.com/newsroom/pdfs/fy2024-q4/FY24_Q4_Consolidated_Financial_Statements.pdf): (123,216 − 114,301) / (391,035 − 383,285) = **115.03%**.
+- [Microsoft](https://www.microsoft.com/investor/reports/ar24/): (109,433 − 88,523) / (245,122 − 211,915) = **62.97%**.
+
+These are checks of company financial inputs and calculation only. Cohort tests use synthetic prices. There is no actual stock-return result, no production integration and no change to any trading behavior.
