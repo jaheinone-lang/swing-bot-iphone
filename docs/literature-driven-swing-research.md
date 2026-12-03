@@ -185,3 +185,29 @@ The existing aggressive momentum D/E experiment (GitHub run
 43493593751) reported an **illustrative** +19.68% 5-fold chained
 annualized result and none of the five folds exceeded +100%. It is still
 exploratory, not a validated live edge or new truly unseen test.
+
+## 2026-12-03: stress checks before widening the universe
+
+The starting point is the existing four frozen pattern rules, not a new
+parameter search. Read the publisher's overview of Ernest P. Chan's
+[Backtesting and Automated Execution](https://onlinelibrary.wiley.com/doi/10.1002/9781118676998.ch1)
+and the published synopsis of
+[Sampsa Tikkala's Trader's Journey interview](https://www.investorsunderground.com/sampsa-jeppez-interview/).
+Chan's treatment of sample size and Tikkala's preference for simple
+rules are reasons to audit fragility before selecting a strategy, not
+evidence that any one of these patterns is profitable.
+
+The event-study report now includes, for each horizon and pattern:
+
+- The number of distinct matched entry weeks and the share of events
+  concentrated in the busiest week. This is not an independent sample count.
+- Average paired excess with equal weight per entry week, and mean paired
+  excess excluding the single best matched event.
+- Stock-only slippage scenarios of 25 and 50 basis points per side,
+  holding the fee and the reference SPY cost assumptions unchanged.
+  These scenarios are not estimates of actual broker charges.
+
+Missing benchmarks or missing matches are not treated as zero alpha.
+Signal thresholds, event selection, the original results and the data
+permission checks are unchanged. The new fields are diagnostics only,
+not strategy-selection rules, significance tests or portfolio returns.

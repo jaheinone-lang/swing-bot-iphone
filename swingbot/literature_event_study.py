@@ -1,6 +1,6 @@
 """Literature-inspired USD equity pattern hypotheses: event studies, NOT orders.
 
-Three distinct PREDECLARED, daily-data proxies:
+Four distinct PREDECLARED, daily-data proxies:
   52W_HIGH: George & Hwang (2004), price near trailing 252-session high
   LEADER_BASE_BREAK: Kullamägi (2021) leading advance, contracting base, break
   GAP_VOLUME_PROXY: Kullamägi episodic pivot *proxy*; NOT earnings verified.
@@ -30,7 +30,7 @@ No trading permissions, provider data redistribution or promised profits.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, timedelta
 from math import isfinite, log
 from statistics import mean, median
 from typing import Mapping
@@ -47,6 +47,7 @@ LOOKBACK = 252
 COOLDOWN = 20
 BASE_FEES_BPS = 10.0
 BASE_SLIPPAGE_BPS = 10.0
+STRESS_SLIPPAGE_BPS = (25.0, 50.0)
 MIN_EVENT_SAMPLE = 30
 MIN_TURNOVER_USD = 5_000_000.0
 
@@ -151,6 +152,43 @@ def net_open_to_open_return(entry:float,exit:float, *,
     return 100*(sell/buy-1)
 
 
+def _paired_robustness(rows: list[tuple[date, float, float]]) -> dict:
+    """Descriptive checks, not independent samples or statistical inference."""
+    by_week = defaultdict(list)
+    for day, stock, spy in rows:
+        by_week[day - timedelta(days=day.weekday())].append(stock - spy)
+    excess = [stock - spy for _, stock, spy in rows]
+    week_means = [mean(values) for values in by_week.values()]
+    n = len(excess)
+    if n > 1:
+        without_best = (sum(excess) - max(excess)) / (n - 1)
+    else:
+        without_best = None
+    # Keep reference friction unchanged so the stress test does not also
+    # penalize SPY and conceal the candidate's higher execution costs.
+    stress = {}
+    base = (BASE_FEES_BPS + BASE_SLIPPAGE_BPS) / 10000
+    for slippage in STRESS_SLIPPAGE_BPS:
+        cost = (BASE_FEES_BPS + slippage) / 10000
+        multiplier = ((1 - cost) / (1 + cost)) / ((1 - base) / (1 + base))
+        outcomes = [(stock + 100) * multiplier - 100 - spy
+                    for _, stock, spy in rows]
+        stress[str(int(slippage))] = round(mean(outcomes), 3) if n else None
+    return {
+        "distinct_matched_entry_weeks": len(week_means),
+        "largest_entry_week_event_share_pct": (
+            round(100 * max(map(len, by_week.values())) / n, 2) if n else None
+        ),
+        "equal_weight_entry_week_excess_pct_points": (
+            round(mean(week_means), 3) if week_means else None
+        ),
+        "excess_without_best_matched_event_pct_points": (
+            round(without_best, 3) if without_best is not None else None
+        ),
+        "mean_excess_by_stock_slippage_bps_per_side": stress,
+    }
+
+
 def study_pattern_events(histories: Mapping[str,FreeMarketHistory], *,
                          as_of:date, licensed_non_display_use:bool=False,
                          benchmark:FreeMarketHistory|None=None) -> dict:
@@ -199,7 +237,6 @@ def study_pattern_events(histories: Mapping[str,FreeMarketHistory], *,
                 if not signal[name] or i-last[name]<COOLDOWN:
                     continue
                 last[name]=i
-                signals_key=(name,bars[i].day.year)
                 events_by_year[name][bars[i].day.year]+=1
                 symbols_with_events[name].add(ticker)
                 # Stock must be entered at tomorrow's open, NEVER at
@@ -218,7 +255,7 @@ def study_pattern_events(histories: Mapping[str,FreeMarketHistory], *,
                         )
                         # Paired comparison, strictly matching entry/exit
                         # session dates for stock and SPY.
-                        benchmark_returns[key].append((gross,spy))
+                        benchmark_returns[key].append((day_in, gross, spy))
                     else:
                         unmatched[key]+=1
 
@@ -231,8 +268,8 @@ def study_pattern_events(histories: Mapping[str,FreeMarketHistory], *,
             matched=benchmark_returns[key]
             count=len(values)
             mean_stock=round(mean(values),3) if values else None
-            mean_spy=round(mean(p[1] for p in matched),3) if matched else None
-            mean_excess=round(mean(a-b for a,b in matched),3) if matched else None
+            mean_spy=round(mean(spy for _, _, spy in matched),3) if matched else None
+            mean_excess=round(mean(stock-spy for _, stock, spy in matched),3) if matched else None
             horizons.append({
                 "holding_sessions":horizon,
                 "events":count,
@@ -248,6 +285,7 @@ def study_pattern_events(histories: Mapping[str,FreeMarketHistory], *,
                 "mean_spy_matched_return_pct":mean_spy,
                 "mean_stock_excess_over_spy_pct_points":mean_excess,
                 "unmatched_spy_events":unmatched[key],
+                "paired_robustness": _paired_robustness(matched),
                 "evidence_insufficient_if_fewer_than_30_events":
                     count<MIN_EVENT_SAMPLE,
             })

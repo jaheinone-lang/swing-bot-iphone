@@ -12,7 +12,7 @@ from swingbot.equity_screen import DailyBar
 from swingbot.massive_free import FreeMarketHistory
 from swingbot.literature_event_study import (
     PATTERNS,LOOKBACK,MIN_EVENT_SAMPLE,
-    pattern_flags,net_open_to_open_return,study_pattern_events
+    pattern_flags,net_open_to_open_return,study_pattern_events,_paired_robustness
 )
 
 
@@ -119,6 +119,41 @@ class PatternSourceTests(unittest.TestCase):
             study_pattern_events(
                 {"AAPL":as_feed(bars=b)},as_of=as_of,
                 benchmark=as_feed(ticker="AAPL",bars=tuple(spy)))
+
+    def test_robustness_groups_weeks_and_removes_best_matched_event(self):
+        day = date(2026, 11, 2)  # Monday
+        result = _paired_robustness([
+            (day, 10.0, 0.0),
+            (day + timedelta(days=1), 2.0, 0.0),
+            (day + timedelta(days=7), 0.0, 4.0),
+        ])
+        self.assertEqual(result["distinct_matched_entry_weeks"], 2)
+        self.assertEqual(result["largest_entry_week_event_share_pct"], 66.67)
+        self.assertEqual(result["equal_weight_entry_week_excess_pct_points"], 1.0)
+        self.assertEqual(result["excess_without_best_matched_event_pct_points"], -1.0)
+        self.assertIsNone(_paired_robustness([])["equal_weight_entry_week_excess_pct_points"])
+
+    def test_stress_only_changes_stock_friction_and_keeps_base_results(self):
+        bars = bars_with_one_earnings_style_gap()
+        benchmark = tuple(DailyBar(b.day, 200., 201., 199., 200., 1_000_000.)
+                          for b in bars)
+        report = study_pattern_events(
+            {"AAPL": as_feed(bars=bars)}, as_of=bars[-1].day + timedelta(days=1),
+            benchmark=as_feed(ticker="SPY", bars=benchmark))
+        gap = next(r for r in report["patterns"] if r["pattern"] == "GAP_VOLUME_PROXY")
+        five = next(r for r in gap["horizons"] if r["holding_sessions"] == 5)
+        checkpoint = five["paired_robustness"]
+        self.assertEqual(checkpoint["distinct_matched_entry_weeks"], 1)
+        self.assertIsNone(checkpoint["excess_without_best_matched_event_pct_points"])
+        spy = net_open_to_open_return(200., 200.)
+        stress = checkpoint["mean_excess_by_stock_slippage_bps_per_side"]
+        for bps in (25, 50):
+            expected = net_open_to_open_return(
+                bars[301].open, bars[306].open, slippage_bps=bps) - spy
+            self.assertEqual(stress[str(bps)], round(expected, 3))
+        self.assertLess(stress["50"], stress["25"])
+        self.assertLess(stress["25"], five["mean_stock_excess_over_spy_pct_points"])
+        self.assertNotIn("AAPL", json.dumps(report))
 
     def test_invalid_expensive_or_nonfinite_returns_rejected(self):
         for a,b,fee,slip in (
