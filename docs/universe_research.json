@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-07T17:29:00+00:00",
-  "as_of": "2026-12-07",
+  "generated_at_utc": "2026-12-08T17:06:57+00:00",
+  "as_of": "2026-12-08",
   "status": "TRADING212_DEMO_METADATA_CONNECTED",
   "data_mode": "BROKER_INSTRUMENT_METADATA_ONLY",
   "instruments": {
