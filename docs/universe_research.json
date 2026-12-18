@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-17T11:53:02+00:00",
-  "as_of": "2026-12-17",
+  "generated_at_utc": "2026-12-18T11:34:46+00:00",
+  "as_of": "2026-12-18",
   "status": "TRADING212_DEMO_METADATA_CONNECTED",
   "data_mode": "BROKER_INSTRUMENT_METADATA_ONLY",
   "instruments": {
-    "stocks": 10362,
+    "stocks": 10359,
     "etfs": 6976,
-    "total": 17338,
-    "unique_isins": 13192,
+    "total": 17335,
+    "unique_isins": 13187,
     "by_currency": {
-      "CAD": 542,
+      "CAD": 541,
       "CHF": 441,
-      "EUR": 6405,
+      "EUR": 6403,
       "GBP": 609,
-      "GBX": 1899,
-      "USD": 7442
+      "GBX": 1898,
+      "USD": 7443
     },
-    "platform_additions_last_30d": 243
+    "platform_additions_last_30d": 247
   },
   "eu_stock_research": {
     "status": "EU_ISIN_PREFIX_METADATA_COUNTS_ONLY",
