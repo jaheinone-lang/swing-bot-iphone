@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-18T11:34:46+00:00",
-  "as_of": "2026-12-18",
+  "generated_at_utc": "2026-12-19T10:57:57+00:00",
+  "as_of": "2026-12-19",
   "status": "TRADING212_DEMO_METADATA_CONNECTED",
   "data_mode": "BROKER_INSTRUMENT_METADATA_ONLY",
   "instruments": {
-    "stocks": 10359,
-    "etfs": 6976,
-    "total": 17335,
-    "unique_isins": 13187,
+    "stocks": 10356,
+    "etfs": 6972,
+    "total": 17328,
+    "unique_isins": 13179,
     "by_currency": {
       "CAD": 541,
       "CHF": 441,
-      "EUR": 6403,
+      "EUR": 6398,
       "GBP": 609,
       "GBX": 1898,
-      "USD": 7443
+      "USD": 7441
     },
-    "platform_additions_last_30d": 247
+    "platform_additions_last_30d": 245
   },
   "eu_stock_research": {
     "status": "EU_ISIN_PREFIX_METADATA_COUNTS_ONLY",
-    "stocks_with_eu_isin_prefix": 1469,
-    "eur_quoted_eu_isin_prefix_stocks": 1340,
+    "stocks_with_eu_isin_prefix": 1468,
+    "eur_quoted_eu_isin_prefix_stocks": 1339,
     "by_quote_currency": {
       "CAD": 1,
       "CHF": 4,
-      "EUR": 1340,
+      "EUR": 1339,
       "GBX": 26,
       "USD": 98
     },
@@ -37,7 +37,7 @@
       "CY": 6,
       "CZ": 5,
       "DE": 373,
-      "DK": 31,
+      "DK": 30,
       "ES": 162,
       "FI": 35,
       "FR": 345,
