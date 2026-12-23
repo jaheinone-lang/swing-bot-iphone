@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-22T12:56:10+00:00",
-  "as_of": "2026-12-22",
+  "generated_at_utc": "2026-12-23T12:38:20+00:00",
+  "as_of": "2026-12-23",
   "status": "TRADING212_DEMO_METADATA_CONNECTED",
   "data_mode": "BROKER_INSTRUMENT_METADATA_ONLY",
   "instruments": {
-    "stocks": 10358,
-    "etfs": 6971,
-    "total": 17329,
-    "unique_isins": 13179,
+    "stocks": 10354,
+    "etfs": 6964,
+    "total": 17318,
+    "unique_isins": 13170,
     "by_currency": {
       "CAD": 543,
       "CHF": 441,
-      "EUR": 6397,
+      "EUR": 6390,
       "GBP": 609,
-      "GBX": 1899,
-      "USD": 7440
+      "GBX": 1897,
+      "USD": 7438
     },
     "platform_additions_last_30d": 246
   },
