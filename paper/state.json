@@ -2,20 +2,20 @@
   "schema_version": 1,
   "mode": "DELAYED_FORWARD_PAPER",
   "started_on": "2026-10-16",
-  "last_processed_day": "2026-12-24",
+  "last_processed_day": "2026-12-25",
   "initial_eur": 5000.0,
   "cash_eur": 4957.515208,
   "peak_equity_eur": 5053.796412414063,
   "last_closes_eur": {
-    "BTC-EUR": 45968.0,
-    "ETH-EUR": 1459.22,
-    "SOL-EUR": 57.183,
+    "BTC-EUR": 46626.0,
+    "ETH-EUR": 1484.35,
+    "SOL-EUR": 57.34,
     "SAP.DE": 189.72000122070312
   },
   "last_price_days": {
-    "BTC-EUR": "2026-12-24",
-    "ETH-EUR": "2026-12-24",
-    "SOL-EUR": "2026-12-24",
+    "BTC-EUR": "2026-12-25",
+    "ETH-EUR": "2026-12-25",
+    "SOL-EUR": "2026-12-25",
     "SAP.DE": "2026-12-23"
   },
   "positions": {},
@@ -408,6 +408,11 @@
     },
     {
       "day": "2026-12-24",
+      "equity_eur": 4957.52,
+      "drawdown_pct": 1.91
+    },
+    {
+      "day": "2026-12-25",
       "equity_eur": 4957.52,
       "drawdown_pct": 1.91
     }
