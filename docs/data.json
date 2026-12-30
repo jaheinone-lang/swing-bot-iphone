@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-29T12:29:08+00:00",
+  "generated_at_utc": "2026-12-30T11:51:29+00:00",
   "mode": "READ_ONLY_RESEARCH",
   "initial_eur": 5000.0,
   "max_new_entry_drawdown_pct": 25,
@@ -11,8 +11,8 @@
       "currency": "EUR",
       "source": "Bitvavo public OHLC",
       "status": "ok",
-      "day": "2026-12-28",
-      "last_completed_close_eur": 45889.0,
+      "day": "2026-12-29",
+      "last_completed_close_eur": 45201.0,
       "signal": "HOLD",
       "reason": "no_breakout_or_trend",
       "bars": 719
@@ -23,8 +23,8 @@
       "currency": "EUR",
       "source": "Bitvavo public OHLC",
       "status": "ok",
-      "day": "2026-12-28",
-      "last_completed_close_eur": 1473.65,
+      "day": "2026-12-29",
+      "last_completed_close_eur": 1446.18,
       "signal": "HOLD",
       "reason": "no_breakout_or_trend",
       "bars": 719
@@ -35,8 +35,8 @@
       "currency": "EUR",
       "source": "Bitvavo public OHLC",
       "status": "ok",
-      "day": "2026-12-28",
-      "last_completed_close_eur": 56.271,
+      "day": "2026-12-29",
+      "last_completed_close_eur": 55.802,
       "signal": "HOLD",
       "reason": "no_breakout_or_trend",
       "bars": 719
@@ -47,16 +47,16 @@
       "currency": "EUR",
       "source": "Yahoo Finance unofficial historical OHLC",
       "status": "ok",
-      "day": "2026-12-28",
-      "last_completed_close_eur": 191.63999938964844,
+      "day": "2026-12-29",
+      "last_completed_close_eur": 193.16000366210938,
       "signal": "HOLD",
       "reason": "no_breakout_or_trend",
-      "bars": 506
+      "bars": 507
     }
   ],
   "portfolio_backtest": {
-    "start": "2025-01-09",
-    "end": "2026-12-28",
+    "start": "2025-01-10",
+    "end": "2026-12-29",
     "starting_eur": 5000.0,
     "final_equity_eur": 5496.38,
     "return_pct": 9.93,
@@ -69,12 +69,12 @@
     "kind": "RESEARCH_ONLY_HISTORICAL_SIMULATION",
     "benchmark": "equal_EUR_buy_hold_no_rebalance",
     "benchmark_warmup_bars": 51,
-    "benchmark_invest_after": "2025-03-20",
+    "benchmark_invest_after": "2025-03-21",
     "method_note": "Sama EUR-historia ja lähtöpääoma. Osta ja pidä sijoittaa tasaisesti seuraavaan avaukseen 51 kynttilän lämmittelyn jälkeen, ilman uudelleentasapainotusta. Swing ostaa vain signaalista ja voi pitää käteistä. Ei sama markkinariski eikä validoitu etu.",
     "limitations": "Epävirallinen osakedata ei sisällä varmennettua osinkojen, splittien, delistausten tai verojen käsittelyä. Oletetut kulut eivät ole toteutuneita. Kryptomarkkinat ovat auki myös viikonloppuisin.",
     "swing": {
-      "period_start": "2025-01-09",
-      "period_end": "2026-12-28",
+      "period_start": "2025-01-10",
+      "period_end": "2026-12-29",
       "calendar_days": 718,
       "total_return_pct": 9.93,
       "cagr_pct": 4.93,
@@ -83,58 +83,58 @@
       "sharpe_zero_cash_rate": 0.53
     },
     "buy_hold": {
-      "period_start": "2025-01-09",
-      "period_end": "2026-12-28",
+      "period_start": "2025-01-10",
+      "period_end": "2026-12-29",
       "calendar_days": 718,
-      "total_return_pct": -33.99,
-      "cagr_pct": -19.03,
-      "max_drawdown_pct": 61.4,
-      "annualized_volatility_pct": 43.13,
-      "sharpe_zero_cash_rate": -0.27
+      "total_return_pct": -33.88,
+      "cagr_pct": -18.97,
+      "max_drawdown_pct": 60.72,
+      "annualized_volatility_pct": 42.54,
+      "sharpe_zero_cash_rate": -0.28
     },
-    "excess_return_percentage_points": 43.92,
-    "benchmark_final_equity_eur": 3300.67,
+    "excess_return_percentage_points": 43.81,
+    "benchmark_final_equity_eur": 3306.0,
     "benchmark_buy_fees_eur": 9.35,
     "comparison_window": {
-      "start": "2025-01-09",
-      "end": "2026-12-28"
+      "start": "2025-01-10",
+      "end": "2026-12-29"
     },
     "last_180_days": {
       "label": "Viimeiset 180 kalenteripäivää (ei riippumaton validointi)",
       "swing": {
-        "period_start": "2026-07-01",
-        "period_end": "2026-12-28",
+        "period_start": "2026-07-02",
+        "period_end": "2026-12-29",
         "calendar_days": 180,
-        "total_return_pct": 8.76,
-        "cagr_pct": 18.56,
+        "total_return_pct": 8.44,
+        "cagr_pct": 17.85,
         "max_drawdown_pct": 4.26,
         "annualized_volatility_pct": 13.86,
-        "sharpe_zero_cash_rate": 1.3
+        "sharpe_zero_cash_rate": 1.25
       },
       "buy_hold": {
-        "period_start": "2026-07-01",
-        "period_end": "2026-12-28",
+        "period_start": "2026-07-02",
+        "period_end": "2026-12-29",
         "calendar_days": 180,
-        "total_return_pct": 1.89,
-        "cagr_pct": 3.86,
-        "max_drawdown_pct": 40.11,
-        "annualized_volatility_pct": 40.33,
-        "sharpe_zero_cash_rate": 0.29
+        "total_return_pct": -3.37,
+        "cagr_pct": -6.72,
+        "max_drawdown_pct": 39.64,
+        "annualized_volatility_pct": 39.33,
+        "sharpe_zero_cash_rate": 0.02
       }
     }
   },
   "strategy_lab": {
     "mode": "PRE_REGISTERED_HISTORICAL_WALK_FORWARD_RESEARCH",
-    "split_date": "2026-04-21",
-    "development_start": "2025-01-09",
-    "validation_end": "2026-12-28",
+    "split_date": "2026-04-22",
+    "development_start": "2025-01-10",
+    "validation_end": "2026-12-29",
     "selection_rule": "highest after-tax development return, then assess later holdout",
     "research_objective": "MAXIMIZE_TRAINING_COMPOUNDED_RETURN",
     "target_annual_return_pct": 100.0,
     "training_annual_goal": {
       "target_annual_return_pct": 100.0,
-      "historical_annualized_return_pct": -0.41,
-      "target_gap_percentage_points": -100.41,
+      "historical_annualized_return_pct": 0.3,
+      "target_gap_percentage_points": -99.7,
       "calendar_days": 467,
       "observation_at_least_one_year": true,
       "target_met_on_this_sample": false,
@@ -145,8 +145,8 @@
     },
     "holdout_annual_goal": {
       "target_annual_return_pct": 100.0,
-      "historical_annualized_return_pct": 11.49,
-      "target_gap_percentage_points": -88.51,
+      "historical_annualized_return_pct": 10.0,
+      "target_gap_percentage_points": -90.0,
       "calendar_days": 251,
       "observation_at_least_one_year": false,
       "target_met_on_this_sample": false,
@@ -157,14 +157,14 @@
     },
     "training_selected_variant": "A - Nykyinen",
     "holdout_of_selected": {
-      "period_start": "2026-04-21",
-      "period_end": "2026-12-28",
+      "period_start": "2026-04-22",
+      "period_end": "2026-12-29",
       "calendar_days": 251,
-      "total_return_pct": 7.76,
-      "cagr_pct": 11.48,
+      "total_return_pct": 6.77,
+      "cagr_pct": 9.99,
       "max_drawdown_pct": 4.61,
-      "annualized_volatility_pct": 12.73,
-      "sharpe_zero_cash_rate": 0.92
+      "annualized_volatility_pct": 12.68,
+      "sharpe_zero_cash_rate": 0.81
     },
     "auto_trading_changes": false,
     "tax_model": "Finnish personal 30/34%, EUR only, realized gains only; simplified reserve",
@@ -184,28 +184,28 @@
           "risk_per_trade_pct": 1.0
         },
         "development": {
-          "period_start": "2025-01-09",
-          "period_end": "2026-04-21",
+          "period_start": "2025-01-10",
+          "period_end": "2026-04-22",
           "calendar_days": 467,
-          "total_return_pct": -0.53,
-          "cagr_pct": -0.41,
+          "total_return_pct": 0.39,
+          "cagr_pct": 0.31,
           "max_drawdown_pct": 13.18,
-          "annualized_volatility_pct": 8.72,
-          "sharpe_zero_cash_rate": -0.0
+          "annualized_volatility_pct": 8.76,
+          "sharpe_zero_cash_rate": 0.08
         },
         "holdout": {
-          "period_start": "2026-04-21",
-          "period_end": "2026-12-28",
+          "period_start": "2026-04-22",
+          "period_end": "2026-12-29",
           "calendar_days": 251,
-          "total_return_pct": 7.76,
-          "cagr_pct": 11.48,
+          "total_return_pct": 6.77,
+          "cagr_pct": 9.99,
           "max_drawdown_pct": 4.61,
-          "annualized_volatility_pct": 12.73,
-          "sharpe_zero_cash_rate": 0.92
+          "annualized_volatility_pct": 12.68,
+          "sharpe_zero_cash_rate": 0.81
         },
         "full_period_after_tax": {
-          "period_start": "2025-01-09",
-          "period_end": "2026-12-28",
+          "period_start": "2025-01-10",
+          "period_end": "2026-12-29",
           "calendar_days": 718,
           "total_return_pct": 7.19,
           "cagr_pct": 3.59,
@@ -235,8 +235,8 @@
           "risk_per_trade_pct": 1.0
         },
         "development": {
-          "period_start": "2025-01-09",
-          "period_end": "2026-04-21",
+          "period_start": "2025-01-10",
+          "period_end": "2026-04-22",
           "calendar_days": 467,
           "total_return_pct": -5.13,
           "cagr_pct": -4.03,
@@ -245,8 +245,8 @@
           "sharpe_zero_cash_rate": -1.04
         },
         "holdout": {
-          "period_start": "2026-04-21",
-          "period_end": "2026-12-28",
+          "period_start": "2026-04-22",
+          "period_end": "2026-12-29",
           "calendar_days": 251,
           "total_return_pct": 8.79,
           "cagr_pct": 13.04,
@@ -255,8 +255,8 @@
           "sharpe_zero_cash_rate": 1.17
         },
         "full_period_after_tax": {
-          "period_start": "2025-01-09",
-          "period_end": "2026-12-28",
+          "period_start": "2025-01-10",
+          "period_end": "2026-12-29",
           "calendar_days": 718,
           "total_return_pct": 3.21,
           "cagr_pct": 1.62,
@@ -286,8 +286,8 @@
           "risk_per_trade_pct": 1.0
         },
         "development": {
-          "period_start": "2025-01-09",
-          "period_end": "2026-04-21",
+          "period_start": "2025-01-10",
+          "period_end": "2026-04-22",
           "calendar_days": 467,
           "total_return_pct": -3.68,
           "cagr_pct": -2.89,
@@ -296,31 +296,31 @@
           "sharpe_zero_cash_rate": -0.58
         },
         "holdout": {
-          "period_start": "2026-04-21",
-          "period_end": "2026-12-28",
+          "period_start": "2026-04-22",
+          "period_end": "2026-12-29",
           "calendar_days": 251,
-          "total_return_pct": 5.49,
-          "cagr_pct": 8.08,
+          "total_return_pct": 5.53,
+          "cagr_pct": 8.14,
           "max_drawdown_pct": 5.29,
           "annualized_volatility_pct": 9.02,
           "sharpe_zero_cash_rate": 0.91
         },
         "full_period_after_tax": {
-          "period_start": "2025-01-09",
-          "period_end": "2026-12-28",
+          "period_start": "2025-01-10",
+          "period_end": "2026-12-29",
           "calendar_days": 718,
-          "total_return_pct": 1.61,
-          "cagr_pct": 0.82,
+          "total_return_pct": 1.65,
+          "cagr_pct": 0.84,
           "max_drawdown_pct": 6.97,
           "annualized_volatility_pct": 6.6,
           "sharpe_zero_cash_rate": 0.16
         },
-        "after_tax_equity_eur": 5080.57,
-        "gross_final_equity_eur": 5115.09,
-        "gross_return_pct": 2.3,
+        "after_tax_equity_eur": 5082.56,
+        "gross_final_equity_eur": 5117.08,
+        "gross_return_pct": 2.34,
         "estimated_tax_reserve_eur": 34.53,
         "estimated_fees_eur": 34.74,
-        "trade_count": 32,
+        "trade_count": 33,
         "realized_disposals": 16,
         "halted": false
       }
@@ -333,7 +333,7 @@
     "tax_profile": "PERSONAL_FINLAND_ESTIMATE",
     "holding_transfer_mode": "NO_AUTO_HOLDING_TRANSFER",
     "started_on": "2026-10-16",
-    "last_processed_day": "2026-12-28",
+    "last_processed_day": "2026-12-29",
     "initial_eur": 5000.0,
     "cash_eur": 4957.52,
     "cash_available_for_trades_eur": 4957.52,
@@ -754,6 +754,11 @@
       },
       {
         "day": "2026-12-28",
+        "equity_eur": 4957.52,
+        "drawdown_pct": 1.91
+      },
+      {
+        "day": "2026-12-29",
         "equity_eur": 4957.52,
         "drawdown_pct": 1.91
       }
