@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2027-01-01T12:46:08+00:00",
+  "generated_at_utc": "2027-01-02T11:27:12+00:00",
   "mode": "READ_ONLY_RESEARCH",
   "initial_eur": 5000.0,
   "max_new_entry_drawdown_pct": 25,
@@ -11,8 +11,8 @@
       "currency": "EUR",
       "source": "Bitvavo public OHLC",
       "status": "ok",
-      "day": "2026-12-31",
-      "last_completed_close_eur": 46872.0,
+      "day": "2027-01-01",
+      "last_completed_close_eur": 44994.0,
       "signal": "HOLD",
       "reason": "no_breakout_or_trend",
       "bars": 719
@@ -23,10 +23,10 @@
       "currency": "EUR",
       "source": "Bitvavo public OHLC",
       "status": "ok",
-      "day": "2026-12-31",
-      "last_completed_close_eur": 1517.75,
-      "signal": "BUY",
-      "reason": "20_day_breakout_above_trend",
+      "day": "2027-01-01",
+      "last_completed_close_eur": 1471.65,
+      "signal": "HOLD",
+      "reason": "no_breakout_or_trend",
       "bars": 719
     },
     {
@@ -35,8 +35,8 @@
       "currency": "EUR",
       "source": "Bitvavo public OHLC",
       "status": "ok",
-      "day": "2026-12-31",
-      "last_completed_close_eur": 56.75,
+      "day": "2027-01-01",
+      "last_completed_close_eur": 55.676,
       "signal": "HOLD",
       "reason": "no_breakout_or_trend",
       "bars": 719
@@ -55,7 +55,7 @@
     }
   ],
   "portfolio_backtest": {
-    "start": "2025-01-12",
+    "start": "2025-01-13",
     "end": "2026-12-30",
     "starting_eur": 5000.0,
     "final_equity_eur": 5496.38,
@@ -73,30 +73,30 @@
     "method_note": "Sama EUR-historia ja lähtöpääoma. Osta ja pidä sijoittaa tasaisesti seuraavaan avaukseen 51 kynttilän lämmittelyn jälkeen, ilman uudelleentasapainotusta. Swing ostaa vain signaalista ja voi pitää käteistä. Ei sama markkinariski eikä validoitu etu.",
     "limitations": "Epävirallinen osakedata ei sisällä varmennettua osinkojen, splittien, delistausten tai verojen käsittelyä. Oletetut kulut eivät ole toteutuneita. Kryptomarkkinat ovat auki myös viikonloppuisin.",
     "swing": {
-      "period_start": "2025-01-12",
+      "period_start": "2025-01-13",
       "period_end": "2026-12-30",
-      "calendar_days": 717,
+      "calendar_days": 716,
       "total_return_pct": 9.93,
       "cagr_pct": 4.94,
       "max_drawdown_pct": 13.38,
-      "annualized_volatility_pct": 9.95,
+      "annualized_volatility_pct": 9.96,
       "sharpe_zero_cash_rate": 0.53
     },
     "buy_hold": {
-      "period_start": "2025-01-12",
+      "period_start": "2025-01-13",
       "period_end": "2026-12-30",
-      "calendar_days": 717,
+      "calendar_days": 716,
       "total_return_pct": -35.07,
-      "cagr_pct": -19.73,
+      "cagr_pct": -19.76,
       "max_drawdown_pct": 60.27,
-      "annualized_volatility_pct": 41.94,
+      "annualized_volatility_pct": 41.97,
       "sharpe_zero_cash_rate": -0.31
     },
     "excess_return_percentage_points": 45.0,
     "benchmark_final_equity_eur": 3246.64,
     "benchmark_buy_fees_eur": 9.35,
     "comparison_window": {
-      "start": "2025-01-12",
+      "start": "2025-01-13",
       "end": "2026-12-30"
     },
     "last_180_days": {
@@ -333,15 +333,15 @@
     "tax_profile": "PERSONAL_FINLAND_ESTIMATE",
     "holding_transfer_mode": "NO_AUTO_HOLDING_TRANSFER",
     "started_on": "2026-10-16",
-    "last_processed_day": "2026-12-31",
+    "last_processed_day": "2027-01-01",
     "initial_eur": 5000.0,
     "cash_eur": 4489.62,
     "cash_available_for_trades_eur": 4489.62,
     "tax_reserved_eur": 0.0,
-    "equity_eur": 4959.52,
-    "pnl_eur": -40.48,
-    "return_pct": -0.81,
-    "drawdown_pct": 1.87,
+    "equity_eur": 4945.24,
+    "pnl_eur": -54.76,
+    "return_pct": -1.1,
+    "drawdown_pct": 2.15,
     "halted_new_entries": false,
     "fees_eur": 1.17,
     "positions": [
@@ -352,9 +352,9 @@
         "entry_day": "2026-12-31",
         "stop_eur": 1367.157143,
         "basis_eur": 467.896534,
-        "last_close_eur": 1517.75,
-        "market_value_eur": 469.9,
-        "price_day": "2026-12-31"
+        "last_close_eur": 1471.65,
+        "market_value_eur": 455.62,
+        "price_day": "2027-01-01"
       }
     ],
     "pending": [],
@@ -792,6 +792,11 @@
         "day": "2026-12-31",
         "equity_eur": 4959.52,
         "drawdown_pct": 1.87
+      },
+      {
+        "day": "2027-01-01",
+        "equity_eur": 4945.24,
+        "drawdown_pct": 2.15
       }
     ]
   },
